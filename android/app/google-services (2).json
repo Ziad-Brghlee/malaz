@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "828403354510",
+    "project_id": "malaz-4d22b",
+    "storage_bucket": "malaz-4d22b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828403354510:android:e4a675d0ff2c9e254632df",
+        "android_client_info": {
+          "package_name": "com.example.malaz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBv00qrAwtzV4Nz1x0yMMfS2dYx0RAx0DQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828403354510:android:684a5c3651cdc7934632df",
+        "android_client_info": {
+          "package_name": "com.example.malazz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBv00qrAwtzV4Nz1x0yMMfS2dYx0RAx0DQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
