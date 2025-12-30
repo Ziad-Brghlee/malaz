@@ -9,7 +9,7 @@ class BookingScreen extends StatefulWidget {
 
   final String ownerName;
   final String ownerPhone;
-  final String ownerId; // 🔥 أضفنا ownerId
+  final String ownerId;
 
   const BookingScreen({
     super.key,
@@ -20,7 +20,7 @@ class BookingScreen extends StatefulWidget {
     required this.lang,
     required this.ownerName,
     required this.ownerPhone,
-    required this.ownerId, // 🔥 أضفنا ownerId
+    required this.ownerId,
   });
 
   @override
@@ -59,12 +59,9 @@ class _BookingScreenState extends State<BookingScreen> {
                   labelText: widget.lang == "ar" ? "الاسم" : "Name",
                   border: const OutlineInputBorder(),
                 ),
-                validator: (value) =>
-                    value == null || value.isEmpty
-                        ? (widget.lang == "ar"
-                            ? "أدخل اسمك"
-                            : "Enter your name")
-                        : null,
+                validator: (value) => value == null || value.isEmpty
+                    ? (widget.lang == "ar" ? "أدخل اسمك" : "Enter your name")
+                    : null,
               ),
               const SizedBox(height: 16),
 
@@ -90,28 +87,29 @@ class _BookingScreenState extends State<BookingScreen> {
                         "${pickedDate.year}-${pickedDate.month.toString().padLeft(2, '0')}-${pickedDate.day.toString().padLeft(2, '0')}";
                   }
                 },
-                validator: (value) =>
-                    value == null || value.isEmpty
-                        ? (widget.lang == "ar"
-                            ? "اختر التاريخ"
-                            : "Select a date")
-                        : null,
+                validator: (value) => value == null || value.isEmpty
+                    ? (widget.lang == "ar" ? "اختر التاريخ" : "Select a date")
+                    : null,
               ),
               const SizedBox(height: 16),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(widget.lang == "ar"
-                      ? "عدد $unitLabel:"
-                      : "Number of $unitLabel:"),
+                  Text(
+                    widget.lang == "ar"
+                        ? "عدد $unitLabel:"
+                        : "Number of $unitLabel:",
+                  ),
                   DropdownButton<int>(
                     value: _durationValue,
                     items: List.generate(maxUnits, (index) => index + 1)
-                        .map((e) => DropdownMenuItem(
-                              value: e,
-                              child: Text("$e $unitLabel"),
-                            ))
+                        .map(
+                          (e) => DropdownMenuItem(
+                            value: e,
+                            child: Text("$e $unitLabel"),
+                          ),
+                        )
                         .toList(),
                     onChanged: (value) {
                       setState(() {
@@ -126,24 +124,24 @@ class _BookingScreenState extends State<BookingScreen> {
               ElevatedButton(
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    final double totalPrice =
-                        widget.price * _durationValue;
+                    final double totalPrice = widget.price * _durationValue;
 
-                    final DateTime startDate =
-                        DateTime.parse(_dateController.text);
+                    final DateTime startDate = DateTime.parse(
+                      _dateController.text,
+                    );
 
                     DateTime endDate;
 
                     if (widget.durationType == "Months") {
-                      int newYear = startDate.year +
+                      int newYear =
+                          startDate.year +
                           ((startDate.month - 1 + _durationValue) ~/ 12);
                       int newMonth =
                           ((startDate.month - 1 + _durationValue) % 12) + 1;
 
                       endDate = DateTime(newYear, newMonth, startDate.day);
                     } else {
-                      endDate =
-                          startDate.add(Duration(days: _durationValue));
+                      endDate = startDate.add(Duration(days: _durationValue));
                     }
 
                     Navigator.pop(context, {
@@ -160,15 +158,15 @@ class _BookingScreenState extends State<BookingScreen> {
                       "ownerName": widget.ownerName,
                       "ownerPhone": widget.ownerPhone,
 
-                      "ownerId": widget.ownerId, // 🔥 مهم جداً للشات
+                      "ownerId": widget.ownerId,
 
                       "isNewBooking": true,
                     });
                   }
                 },
-                child: Text(widget.lang == "ar"
-                    ? "تأكيد الحجز"
-                    : "Confirm Booking"),
+                child: Text(
+                  widget.lang == "ar" ? "تأكيد الحجز" : "Confirm Booking",
+                ),
               ),
             ],
           ),

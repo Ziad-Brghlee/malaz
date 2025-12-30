@@ -110,7 +110,6 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
           ),
 
-          // صندوق الكتابة
           Padding(
             padding: const EdgeInsets.all(8),
             child: Row(

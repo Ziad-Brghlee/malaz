@@ -1,5 +1,5 @@
 class HomeModel {
-  final String id; // ← أضفنا ID
+  final String id;
   final String title;
   final String city;
   final String gov;
@@ -14,7 +14,7 @@ class HomeModel {
   final String ownerPhone;
 
   HomeModel({
-    required this.id, // ← أضفنا ID
+    required this.id,
     required this.title,
     required this.city,
     required this.gov,

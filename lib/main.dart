@@ -16,7 +16,7 @@ Future<void> saveLang(String lang) async {
 
 Future<String> loadLang() async {
   final prefs = await SharedPreferences.getInstance();
-  return prefs.getString("app_lang") ?? "ar"; // اللغة الافتراضية
+  return prefs.getString("app_lang") ?? "ar";
 }
 
 void main() async {
@@ -27,7 +27,7 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
   final isDark = prefs.getBool("isDarkMode") ?? false;
 
-  final lang = await loadLang(); // تحميل اللغة المحفوظة
+  final lang = await loadLang();
 
   runApp(MyApp(isDark: isDark, initialLang: lang));
 }
@@ -50,14 +50,14 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     isDark = widget.isDark;
-    _locale = Locale(widget.initialLang); // ← اللغة المحفوظة
+    _locale = Locale(widget.initialLang);
   }
 
   void changeLanguage(String code) async {
     setState(() {
       _locale = Locale(code);
     });
-    await saveLang(code); // ← حفظ اللغة
+    await saveLang(code);
   }
 
   void toggleTheme() async {
@@ -71,7 +71,6 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
-      // Localization
       locale: _locale,
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: const [
@@ -80,12 +79,10 @@ class _MyAppState extends State<MyApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
 
-      // Themes
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
 
-      // Home Screen
       home: FilterScreen(
         onChangeLang: changeLanguage,
         lang: _locale.languageCode,
@@ -93,7 +90,6 @@ class _MyAppState extends State<MyApp> {
         isDark: isDark,
       ),
 
-      // Routes
       routes: {
         "/MyBookingsScreen": (context) =>
             MyBookingsScreen(lang: _locale.languageCode),
